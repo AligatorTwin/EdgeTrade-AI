@@ -8,7 +8,6 @@ archive may not have been published yet.
 from __future__ import annotations
 
 import argparse
-import calendar
 import csv
 import io
 import logging
@@ -172,16 +171,13 @@ def main():
     with requests.Session() as session:
         session.headers.update({"User-Agent": "EdgeTrade-AI/0.1"})
         # The archive is used only for fully completed months.
-        previous_month = (
-            current_month.replace(day=1)
-            if current_month.month > 1
-            else datetime(current_month.year - 1, 12, 1, tzinfo=timezone.utc)
-        )
-        if previous_month.month == 1:
-            archive_end = datetime(previous_month.year - 1, 12, 1, tzinfo=timezone.utc)
+        if current_month.month == 1:
+            archive_end = datetime(
+                current_month.year - 1, 12, 1, tzinfo=timezone.utc
+            )
         else:
             archive_end = datetime(
-                previous_month.year, previous_month.month - 1, 1, tzinfo=timezone.utc
+                current_month.year, current_month.month - 1, 1, tzinfo=timezone.utc
             )
 
         for year, month in month_range(start, archive_end):
