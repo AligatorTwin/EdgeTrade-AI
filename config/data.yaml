@@ -1,0 +1,22 @@
+# Initial data specification. Confirm archive coverage before downloading.
+market: "BTCUSDT"
+venue: "binance_spot"
+interval: "4h"
+start_date_utc: "2019-01-01"
+end_date_utc: null  # null means latest fully closed candle at download time
+timezone: "UTC"
+
+source:
+  type: "binance_public_data"
+  monthly_klines_url: "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/4h/"
+
+data_quality:
+  verify_checksums_when_available: true
+  detect_duplicate_open_times: true
+  detect_missing_intervals: true
+  validate_ohlc_relationships: true
+  preserve_raw_files: true
+
+# Binance archive timestamp units differ across historical periods.
+# Normalize timestamps to UTC and explicitly handle the millisecond-to-
+# microsecond change introduced from 2025-01-01.
