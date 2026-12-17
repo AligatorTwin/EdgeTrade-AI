@@ -1,0 +1,21 @@
+# Core data and analysis
+numpy
+pandas
+pyarrow
+requests
+matplotlib
+plotly
+scikit-learn
+statsmodels
+PyYAML
+tqdm
+
+# Machine learning
+torch
+
+# Technical indicators
+ta
+
+# Development and testing
+jupyter
+pytest
